@@ -1,3 +1,4 @@
 # Graveyard Shift - Alien Invasion Theme update - Milestone 1, Track 2
 # Sarah Estes, 11/15/2026
-# Code review: https://youtu.be/79JcrbyV-VI
+# Milestone 1 Demo Video: https://youtu.be/79JcrbyV-VI
+# Milestone 2 Demo Video: https://youtu.be/inljMKpCL08
