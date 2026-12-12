@@ -48,6 +48,9 @@ class GraveYardShift:
         self.impact_sound = pygame.mixer.Sound(self.settings.impact_sound)
         self.impact_sound.set_volume(0.6)
 
+        self.movement_sound = pygame.mixer.Sound(self.settings.movement_audio)
+        self.movement_sound.set_volume(0.4)
+
         pygame.mixer.music.load(self.settings.bg_audio)
         pygame.mixer.music.set_volume(0.25)
 
@@ -176,8 +179,10 @@ class GraveYardShift:
         """Makes cat move if clicking l/r arrows"""
         if event.key == pygame.K_RIGHT:
             self.cat.moving_right = True
+            self.movement_sound.play()
         elif event.key == pygame.K_LEFT:
             self.cat.moving_left = True
+            self.movement_sound.play()
         elif event.key == pygame.K_SPACE:
             if self.cat.fire():
                 self.laser_sound.play()
