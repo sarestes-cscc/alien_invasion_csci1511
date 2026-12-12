@@ -51,8 +51,12 @@ class GraveYardShift:
         self.movement_sound = pygame.mixer.Sound(self.settings.movement_audio)
         self.movement_sound.set_volume(0.4)
 
-        pygame.mixer.music.load(self.settings.bg_audio)
-        pygame.mixer.music.set_volume(0.25)
+        self.bg_sound = pygame.mixer.Sound(self.settings.bg_audio)
+        self.bg_sound.set_volume(.25)
+
+        self.game_over_sound = pygame.mixer.Sound(self.settings.game_over_audio)
+        self.game_over_sound.set_volume(0.25)
+
 
         self.cat = Cat(self, Arsenal(self))
         self.bat_fleet = BatFleet(self)
@@ -64,7 +68,7 @@ class GraveYardShift:
 
     def run_game(self):
         """Start the main loop for the game"""
-        pygame.mixer.music.play(-1)
+        self.bg_sound.play(-1)
         while self.running:
             self._check_events()
             if self.game_active:
@@ -110,6 +114,9 @@ class GraveYardShift:
             sleep(0.5)
         else:
             self.game_active = False
+            self.bg_sound.fadeout(1000)
+            self.game_over_sound.play(-1)
+
 
 
     def _reset_level(self):
@@ -121,10 +128,17 @@ class GraveYardShift:
 
     def restart_game(self):
         """Restart game once all lives are lost"""
+        self.game_over_sound.fadeout(1000)
+
+        if self.bg_sound.get_num_channels() == 0:
+            self.bg_sound.play(-1)
+
         self.settings.initialize_dynamic_settings()
         self.game_stats.reset_stats()
         self.HUD.update_scores()
+
         self._reset_level()
+
         self.cat._center_cat()
         self.game_active = True
         pygame.mouse.set_visible(False)

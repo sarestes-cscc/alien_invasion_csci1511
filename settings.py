@@ -19,6 +19,7 @@ class Settings:
         self.bg_file = Path.cwd() / "Assets" / "images" / "graveyard.png" 
         self.bg_audio = Path.cwd() / "Assets" / "sound" / "spooky_background.mp3"
         self.movement_audio = Path.cwd() / "Assets" / "sound" / "cat_chirp.mp3"
+        self.game_over_audio = Path.cwd() / "Assets" / "sound" / "game_over.mp3"
         self.difficulty_scale = 1.1
         self.scores_file = Path.cwd() / "Assets" / "file" / "scores.json"
 
